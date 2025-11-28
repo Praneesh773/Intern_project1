@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login | CCTV Surveillance</title>
+
+<style>
+/* GLOBAL THEME */
+:root {
+    --bg: #141414;
+    --card-bg: #1f1f1f;
+    --border: #2e2e2e;
+    --text: #f5f5f5;
+    --accent: #4c8bf5;
+}
+
+body.light {
+    --bg: #f5f5f5;
+    --card-bg: white;
+    --border: #cccccc;
+    --text: #111;
+    --accent: #2b74e8;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+/* RESET BODY */
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* THEME BUTTON TOP RIGHT */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.2s;
+}
+
+.theme-toggle:hover {
+    opacity: 0.8;
+}
+
+/* LOGIN CARD */
+.login-card {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* TITLE */
+.login-title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* INPUTS + SELECT */
+input, select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+/* Fix Chrome autofill yellow */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
+    -webkit-text-fill-color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent);
+}
+
+/* SELECT ARROW STYLING */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f5f5f5' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+body.light select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23111' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px;
+    background: var(--accent);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* FOOTER */
+.footer-text {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text);
+    opacity: 0.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .login-card {
+        margin: 20px;
+        padding: 30px 24px;
+    }
+    
+    .theme-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- THEME TOGGLE BUTTON -->
+<button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+
+<!-- LOGIN CARD -->
+<div class="login-card">
+    <div class="login-title">Login</div>
+
+    <div class="form-group">
+        <select id="role">
+            <option value="construction_company">Construction Company</option>
+            <option value="site_owner">Site Owner</option>
+            <option value="site_engineer">Site Engineer</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <input type="text" id="username" placeholder="Username"/>
+    </div>
+
+    <div class="form-group">
+        <input type="password" id="password" placeholder="Password"/>
+    </div>
+
+    <button class="login-btn" onclick="loginUser()">Login</button>
+
+    <div class="footer-text">
+        Developed by ADACURVE Technologies Pvt Ltd
+    </div>
+</div>
+
+<script>
+/* THEME TOGGLE */
+document.getElementById("themeToggle").onclick = () => {
+    document.body.classList.toggle("light");
+
+    document.getElementById("themeToggle").innerText =
+        document.body.classList.contains("light")
+        ? "☀️ Light"
+        : "🌙 Dark";
+};
+
+/* LOGIN HANDLER */
+function loginUser() {
+    const role = document.getElementById("role").value;
+    const username = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+
+    if (!username || !pass) {
+        alert("Please enter username and password");
+        return;
+    }
+
+    // Store role in a variable instead of localStorage
+    const userRole = role;
+    
+    // Simulate login success
+    alert(`Login successful as ${role}!`);
+    
+    // In a real app, you would redirect here:
+    // window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
